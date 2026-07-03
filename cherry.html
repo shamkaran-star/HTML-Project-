@@ -1,0 +1,235 @@
+<html>
+<head>
+     <title>cherrysite</title>
+        
+     <style>
+   *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial;
+        }
+nav{
+       background:#333;
+       color:black;
+       display:flex;
+       justify-content:space-between;
+       align-items:center;
+       padding:20px;
+}
+nav ul{
+           list-style:none;
+            display:flex;
+        }
+  nav ul li{
+            margin:0 10px;
+        }
+  nav ul li a{
+            color:white;
+            text-decoration:none;
+        }
+
+        .search{
+            padding:5px;
+        }
+
+        /* Home */
+
+        .home{
+            background:#eaeaea;
+            text-align:center;
+            padding:80px;
+        }
+
+        .home h1{
+            margin-bottom:20px;
+        }
+
+        .home button{
+            margin-top:20px;
+            padding:10px 20px;
+            background:orange;
+            color:white;
+            border:none;
+        }
+
+        /* About */
+
+        .about{
+            text-align:center;
+            padding:60px;
+        }
+
+        .about h2{
+            margin-bottom:20px;
+        }
+
+        /* Services */
+
+        .services{
+            display:flex;
+            justify-content:space-around;
+            padding:40px;
+            background:red;
+        }
+
+        .card{
+            width:250px;
+            background:white;
+            padding:20px;
+            text-align:center;
+            border:1px solid #ddd;
+        }
+
+        .card h3{
+            margin:15px 0;
+        }
+
+        /* Testimonials */
+
+        .testimonials{
+            padding:50px;
+            text-align:center;
+        }
+
+        .review-box{
+            display:flex;
+            justify-content:space-around;
+            margin-top:30px;
+        }
+
+        .review{
+            width:250px;
+            border:1px solid #ddd;
+            padding:20px;
+        }
+
+        /* Contact */
+
+        .contact{
+            background:white;
+            text-align:center;
+            padding:50px;
+        }
+
+        form{
+            width:400px;
+            margin:auto;
+        }
+
+        input,textarea{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>CherrySite</h2>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <input type="text" placeholder="Search" class="search">
+
+    </nav>
+
+    <section class="home">
+
+        <h1>WELCOME TO CHERRYSITE</h1>
+
+        <p>Responsive layout using CSS Flexbox</p>
+
+        <button>Learn More</button>
+
+    </section>
+
+    <section class="about">
+
+        <h2>About Us</h2>
+
+        <p>
+            We are a team of developers and designers
+            creating simple websites.
+        </p>
+
+    </section>
+
+    <section class="services">
+
+        <div class="card">
+            <h3>Development</h3>
+            <p>Web development using HTML and CSS.</p>
+        </div>
+
+        <div class="card">
+            <h3>Design</h3>
+            <p>Simple and clean UI designs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Performance</h3>
+            <p>Fast loading websites.</p>
+        </div>
+
+    </section>
+
+    <section class="testimonials">
+
+        <h2>What Our Clients Say</h2>
+
+        <div class="review-box">
+
+            <div class="review">
+                Good service and support.
+            </div>
+
+            <div class="review">
+                Nice website design.
+            </div>
+
+            <div class="review">
+                Highly recommended.
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="contact">
+
+        <h2>Contact Us</h2>
+
+        <form>
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Your Email">
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <input type="submit" value="Send Message" class="btn">
+
+        </form>
+
+    </section>
+
+    <footer>
+        © 2025 FlexSite. All rights reserved.
+    </footer>
+
+</body>
+</html>

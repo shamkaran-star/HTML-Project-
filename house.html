@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Beach House Card</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f3f3f3;
+padding:40px;
+}
+
+.card{
+
+max-width:1400px;
+margin:auto;
+background:#fff;
+border-radius:20px;
+padding:30px;
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+
+}
+
+.left{
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+}
+
+.type{
+
+color:#777;
+font-size:20px;
+
+}
+
+h1{
+
+font-size:54px;
+margin:15px 0;
+
+}
+
+.rating{
+
+margin:20px 0;
+font-size:20px;
+color:#ff1493;
+
+}
+
+.rating span{
+
+color:#666;
+
+}
+
+p{
+
+font-size:22px;
+line-height:1.7;
+color:#666;
+margin-bottom:25px;
+
+}
+
+.more{
+
+color:#ff1493;
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+
+}
+
+button{
+
+margin-top:30px;
+width:240px;
+padding:18px;
+
+background:#ff1493;
+color:#fff;
+border:none;
+border-radius:10px;
+
+font-size:22px;
+cursor:pointer;
+
+}
+
+.right{
+
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:15px;
+
+}
+
+.big img{
+
+width:100%;
+height:500px;
+object-fit:cover;
+border-radius:15px;
+
+}
+
+.small{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+
+}
+
+.small img{
+
+width:100%;
+height:242px;
+object-fit:cover;
+border-radius:15px;
+
+}
+
+@media(max-width:900px){
+
+.card{
+
+grid-template-columns:1fr;
+
+}
+
+.right{
+
+grid-template-columns:1fr;
+
+}
+
+.big img{
+
+height:300px;
+
+}
+
+.small{
+
+grid-template-columns:1fr 1fr;
+
+}
+
+.small img{
+
+height:140px;
+
+}
+
+h1{
+
+font-size:36px;
+
+}
+
+p{
+
+font-size:18px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="left">
+
+<div class="type">
+Entire house
+</div>
+
+<h1>
+Beach House on Lake Huron
+</h1>
+
+<div class="rating">
+
+⭐ <b>2.66</b>
+
+<span>(128 reviews)</span>
+
+<span> • Bayfield, ON</span>
+
+</div>
+
+<p>
+
+This sunny and spacious room is for those traveling light and looking for a comfy and cozy place to lay their head for a night...
+
+</p>
+
+<a href="#" class="more">
+
+Show more
+
+</a>
+
+<button>
+
+Check availability
+
+</button>
+
+</div>
+
+<div class="right">
+
+<div class="big">
+
+<img src="images/house.jpg">
+
+</div>
+
+<div class="small">
+
+<img src="images/table.jpg">
+
+<img src="images/room.jpg">
+
+<img src="images/chair.jpg">
+
+<img src="images/living.jpg">
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

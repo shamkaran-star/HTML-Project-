@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAM KARAN — Java Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1120;
+    --bg-soft: #101a30;
+    --card: #131c31;
+    --card-border: #223154;
+    --amber: #F4A261;
+    --teal: #2DD4BF;
+    --text: #E2E8F0;
+    --muted: #8DA0BC;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --grid-line: rgba(140,170,220,0.06);
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: var(--teal); text-decoration:none; }
+  a:hover{ text-decoration: underline; }
+  ::selection{ background: var(--amber); color:#0B1120; }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,17,32,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand{ font-family: var(--mono); font-weight:700; color: var(--text); font-size:15px; letter-spacing:0.5px; }
+  .brand span{ color: var(--amber); }
+  .navlinks{ display:flex; gap: 28px; list-style:none; }
+  .navlinks a{ color: var(--muted); font-size:14px; font-family: var(--mono); }
+  .navlinks a:hover{ color: var(--amber); text-decoration:none; }
+
+  /* HERO */
+  header.hero{ padding: 90px 0 60px; text-align:center; position:relative; }
+  .avatar-ring{
+    width:120px; height:120px; margin:0 auto 28px; border-radius:50%;
+    background: linear-gradient(135deg, var(--amber), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 0 6px var(--bg-soft), 0 0 40px rgba(244,162,97,0.25);
+  }
+  .avatar-ring .inner{
+    width:106px; height:106px; border-radius:50%;
+    background: var(--card);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); font-weight:800; font-size: 34px; color: var(--amber);
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size:13px; color: var(--teal);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom:14px;
+  }
+  h1.name{ font-family: var(--mono); font-size: clamp(32px, 5vw, 52px); font-weight:800; letter-spacing:-1px; }
+  .role{ margin-top:14px; font-size: 18px; color: var(--text); font-weight:600; }
+  .role .sep{ color: var(--amber); margin: 0 8px; }
+  .tagline{ max-width: 620px; margin: 20px auto 0; color: var(--muted); font-size:15.5px; }
+
+  /* STACK DIAGRAM (signature element) */
+  .stack-diagram{ margin: 48px auto 0; max-width: 560px; }
+  .layer{
+    display:flex; align-items:center; gap:14px;
+    background: var(--card); border:1px solid var(--card-border);
+    border-radius: 8px; padding: 12px 18px; margin-bottom: 8px;
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .layer:hover{ transform: translateX(6px); border-color: var(--amber); }
+  .layer .tag{
+    font-size:10px; padding:3px 8px; border-radius:4px; font-weight:700;
+    letter-spacing: 1px; flex-shrink:0;
+  }
+  .layer:nth-child(1) .tag{ background: rgba(45,212,191,0.15); color: var(--teal); }
+  .layer:nth-child(2) .tag{ background: rgba(244,162,97,0.15); color: var(--amber); }
+  .layer:nth-child(3) .tag{ background: rgba(129,140,248,0.15); color: #A5B4FC; }
+  .layer:nth-child(4) .tag{ background: rgba(244,114,182,0.15); color: #F472B6; }
+  .layer .txt strong{ color: var(--text); font-weight:600; }
+
+  section{ padding: 64px 0; border-top: 1px solid var(--card-border); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom: 32px; }
+  .sec-num{ font-family: var(--mono); color: var(--amber); font-size:14px; }
+  h2{ font-family: var(--mono); font-size: 26px; letter-spacing:-0.5px; }
+  .sec-sub{ color: var(--muted); margin-bottom: 32px; font-size: 14.5px; max-width: 640px; }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1fr; gap: 16px; }
+  .about-grid p{ color: var(--text); font-size: 15.5px; }
+  .about-grid p + p{ color: var(--muted); }
+
+  /* SKILLS */
+  .skill-block{ margin-bottom: 36px; }
+  .skill-block h3{
+    font-family: var(--mono); font-size: 14px; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-block h3::after{ content:''; flex:1; height:1px; background: var(--card-border); }
+  .skill-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .skill-card{
+    background: var(--card); border:1px solid var(--card-border); border-radius:8px;
+    padding: 14px 16px; display:flex; gap: 14px; align-items:flex-start;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .skill-card:hover{ border-color: var(--amber); transform: translateY(-2px); }
+  .badge{
+    flex-shrink:0; width: 40px; height:40px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); font-weight:800; font-size:12px;
+    background: rgba(244,162,97,0.12); color: var(--amber); border:1px solid rgba(244,162,97,0.3);
+  }
+  .skill-card .name{ font-weight:600; font-size:14.5px; color: var(--text); }
+  .skill-card .desc{ color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+  .tools-list{ list-style:none; display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:10px; }
+  .tools-list li{
+    font-family: var(--mono); font-size: 13px; color: var(--text);
+    background: var(--card); border:1px solid var(--card-border); border-radius:6px;
+    padding: 10px 14px; display:flex; justify-content:space-between; gap:10px;
+  }
+  .tools-list li span{ color: var(--muted); }
+
+   /* OBJECTIVE */
+  .objective-box{
+    background: var(--card); border:1px solid var(--card-border); border-left: 3px solid var(--amber);
+    border-radius: 8px; padding: 24px 28px; font-size: 15.5px; color: var(--text);
+  }
+
+  /* CONTACT */
+  .contact-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+  .contact-card{
+    background: var(--card); border:1px solid var(--card-border); border-radius:8px; padding: 16px 18px;
+  }
+  .contact-card .label{ font-family: var(--mono); font-size:11px; color: var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .contact-card .value{ font-size: 15px; color: var(--text); font-weight:500; word-break: break-word; }
+
+  footer{ text-align:center; padding: 48px 0 60px; }
+  footer h3{ font-family: var(--mono); font-size:14px; color: var(--muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:16px; }
+  .social-links{ display:flex; gap: 24px; justify-content:center; font-family: var(--mono); font-size:14px; }
+  .social-links a{ color: var(--text); border-bottom: 1px solid var(--card-border); padding-bottom:2px; }
+  .social-links a:hover{ color: var(--amber); border-color: var(--amber); text-decoration:none; }
+  footer .copyright{ margin-top: 30px; color: var(--muted); font-size:12px; font-family: var(--mono); }
+
+  @media (max-width: 640px){
+    .navlinks{ display:none; }
+    header.hero{ padding: 60px 0 40px; }
+    .project{ flex-direction:column; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">sham<span>.dev</span></div>
+    <ul class="navlinks">
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="avatar-ring"><div class="inner">ST</div></div>
+    <div class="eyebrow">// full stack developer</div>
+    <h1 class="name">Sham karan</h1>
+    <div class="role">jav Stack Developer <span class="sep">|</span> Flutter Developer <span class="sep">|</span> AI prompter</div>
+    <p class="tagline"> Full Stack Developer with experience building responsive web applications, mobile applications.</p>
+
+    <div class="stack-diagram">
+      <div class="layer"><span class="tag">UI</span><span class="txt"><strong>Frontend</strong> —  HTML, CSS, </span></div>
+      <div class="layer"><span class="tag">API</span><span class="txt"><strong>Backend</strong> — java , JDBC </span></div>
+      <div class="layer"><span class="tag">DB</span><span class="txt"><strong>Database</strong> — MySQL</span></div>
+      <div class="layer"><span class="tag">APP</span><span class="txt"><strong>Mobile</strong> — Flutter</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About Me</h2></div>
+    <div class="about-grid">
+      <p>Hello! I am SHAM KARAN, a  software developer specializing in Full Stack Web Development and Mobile Application Development.  solving real-world problems, and continuously learning new technologies.</p>
+      <p>My primary focus is on MERN Stack Development, Flutter Application Development, REST APIs, Database Management, and AI Integration.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Technical Skills</h2></div>
+    <p class="sec-sub">The tools and technologies that make up my everyday development stack.</p>
+
+    <div class="skill-block">
+      <h3>Frontend Technologies</h3>
+      <div class="skill-grid">
+        <div class="skill-card"><div class="badge">H5</div><div><div class="name">HTML5</div><div class="desc">Structure and content creation for websites.</div></div></div>
+        <div class="skill-card"><div class="badge">C3</div><div><div class="name">CSS3</div><div class="desc">Styling and responsive design.</div></div></div>
+        <div class="skill-card"><div class="badge">JS</div><div><div class="name">JavaScript</div><div class="desc">Interactive and dynamic web applications.</div></div></div>
+     
+    <div class="skill-block">
+         <div class="skill-block">
+      <h3>Database Technologies</h3>
+      <div class="skill-grid">
+                <div class="skill-card"><div class="badge">SQL</div><div><div class="name">MySQL</div><div class="desc">Relational database management system.</div></div></div>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h3>Mobile Development</h3>
+      <div class="skill-grid">
+        <div class="skill-card"><div class="badge">FL</div><div><div class="name">Flutter</div><div class="desc">Cross-platform mobile app development framework.</div></div></div>
+        <div class="skill-card"><div class="badge">DT</div><div><div class="name">Dart</div><div class="desc">Programming language used by Flutter.</div></div></div>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h3>Development Tools</h3>
+      <ul class="tools-list">
+        <li>Visual Studio Code <span>Code Editor</span></li>
+        <li>Git <span>Version Control</span></li>
+        <li>GitHub <span>Code Repository</span></li>
+        <li>Postman <span>API Testing</span></li>
+        <li>MongoDB Compass <span>Database Management</span></li>
+        <li>Chrome DevTools <span>Debugging</span></li>
+        <li>Firebase <span>Backend Services</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+        </div>
+      </div>
+      <div class="project">
+        <div class="index">02</div>
+        <div>
+          <h3>movie recommentation Website</h3>
+          <div class="stack">java Stack</div>
+          <p>Full online store built with cart and checkout system.</p>
+        </div>
+      </div>
+      <div class="project">
+        <div class="index">03</div>
+        <div>
+               </div>
+      </div>
+      <div class="project">
+        <div class="index">04</div>
+        <div>
+            </div>
+</section>
+
+<section id="objective">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Career Objective</h2></div>
+    <div class="objective-box">
+      To work as a Full Stack Developer where I can apply my technical skills in web and mobile application development 
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Contact Information</h2></div>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="label">Name</div><div class="value">SHAM KARAN</div></div>
+      <div class="contact-card"><div class="label">Email</div><div class="value">rkshamj@gmail.com</div></div>
+      <div class="contact-card"><div class="label">Phone</div><div class="value">+91 9865566447</div></div>
+      <div class="contact-card"><div class="label">Location</div><div class="value">Chennai, Tamil Nadu, India</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>Connect With Me</h3>
+  <div class="social-links">
+    <a href="#" target="_blank">GitHub</a>
+    <a href="#" target="_blank">LinkedIn</a>
+    <a href="#" target="_blank">Portfolio</a>
+  </div>
+  <div class="copyright">© 2026 Sham karan. Built with HTML &amp; CSS.</div>
+</footer>
+
+</body>
+</html>
